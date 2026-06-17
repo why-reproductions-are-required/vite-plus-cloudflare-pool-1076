@@ -1,0 +1,14 @@
+{
+  "name": "vite-plus-cloudflare-pool-1076",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vp test",
+    "test:vitest": "vitest run"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.16.16",
+    "vite-plus": "https://pkg.pr.new/voidzero-dev/vite-plus@1856"
+  }
+}
