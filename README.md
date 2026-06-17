@@ -27,13 +27,17 @@ Old vite-plus shipped `@voidzero-dev/vite-plus-test`, a rebundled copy of Vitest
 
 This repo pins the v0.2.0 release candidate build (`vite-plus@1856`, from the v0.2.0 release PR). Once v0.2.0 is on npm, you can switch the dep to `vite-plus@^0.2.0`.
 
+**Install dependencies first.** `vp test` / `vp run test` load `vite.config.ts`, which imports `@cloudflare/vitest-pool-workers` and `vite-plus/test/config`; without `node_modules` you get `[UNRESOLVED_IMPORT] ... Module not found`. A `package-lock.json` is committed so the install is deterministic.
+
 ```sh
-npm install
-npm test            # vp test  -> 1 passed
-npm run test:vitest # vitest run -> 1 passed
+npm install          # required first; nothing resolves without it
+
+npm test             # = vp test     -> 1 passed
+vp run test          # same script via vp run -> 1 passed
+npm run test:vitest  # = vitest run  -> 1 passed
 ```
 
-Both pass and behave identically. On the old wrapper-based vite-plus, `npm test` crashed with the `runner.config` error above while `npm run test:vitest` passed.
+All three pass and behave identically. On the old wrapper-based vite-plus, the `vp test` paths crashed with the `runner.config` error above while `vitest run` passed.
 
 ## Note on pnpm
 
